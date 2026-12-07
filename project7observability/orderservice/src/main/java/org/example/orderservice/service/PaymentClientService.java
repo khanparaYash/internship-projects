@@ -18,7 +18,6 @@ public class PaymentClientService {
     @Retry(name = "paymentService")
     @CircuitBreaker(name = "paymentService", fallbackMethod = "fallback")
     public String makePayment(Long productId) {
-        System.out.println("Calling payment Service");
         return paymentClient.makePayment(productId);
     }
 

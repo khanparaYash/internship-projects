@@ -1,18 +1,15 @@
 package org.example.authservice.controlller;
 
 import com.example.api.AuthApi;
-import com.example.dto.ApiError;
 import com.example.dto.LoginRequestDto;
 import com.example.dto.LoginResponseDto;
 import com.example.dto.RegisterRequestDto;
-import io.swagger.v3.oas.annotations.tags.Tag;
 
 import lombok.extern.slf4j.Slf4j;
 
 import org.example.authservice.service.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @Slf4j

@@ -34,8 +34,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers( "/swagger-ui/**",
                                                     "/v3/api-docs/**",
-                                                        "/api/products/*/summary").permitAll()
-                        .anyRequest().permitAll())
+                                                    "/api/products/ping",
+                                                    "/api/products/*/summary",
+                                                    "/actuator/**").permitAll()
+                        .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(exception ->
                         exception.authenticationEntryPoint(customAuthenticationEntryPoint)
