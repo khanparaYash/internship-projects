@@ -7,6 +7,9 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistent notification record for an order event.
+ */
 @Entity
 @Table(name = "notifications", uniqueConstraints = {@UniqueConstraint(name = "uk_notification_event_id", columnNames = "event_id")})
 @Getter

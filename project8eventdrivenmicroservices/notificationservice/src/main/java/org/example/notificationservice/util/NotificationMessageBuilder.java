@@ -2,9 +2,20 @@ package org.example.notificationservice.util;
 
 import org.springframework.stereotype.Component;
 
+/**
+ * Builds customer-facing messages for order events.
+ */
 @Component
 public class NotificationMessageBuilder {
 
+    /**
+     * Builds a notification message for an order event type.
+     *
+     * @param eventType supported order event type
+     * @param orderId identifier of the related order
+     * @return formatted notification message
+     * @throws IllegalArgumentException if the event type is unsupported
+     */
     public String buildMessage(String eventType, Long orderId) {
 
         return switch (eventType) {

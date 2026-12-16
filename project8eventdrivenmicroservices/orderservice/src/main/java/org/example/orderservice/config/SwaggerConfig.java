@@ -9,9 +9,17 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+/**
+ * Configures OpenAPI documentation for JWT bearer authentication.
+ */
 public class SwaggerConfig {
 
     @Bean
+    /**
+     * Builds the OpenAPI definition with a bearer JWT security scheme.
+     *
+     * @return configured OpenAPI definition
+     */
     public OpenAPI customOpenAPI() {
         final String securitySchemeName = "bearerAuth";
         return new OpenAPI()

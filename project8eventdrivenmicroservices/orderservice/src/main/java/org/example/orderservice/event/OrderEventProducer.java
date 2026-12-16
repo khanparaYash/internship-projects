@@ -11,6 +11,9 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Component
+/**
+ * Serializes and publishes order lifecycle events to Kafka.
+ */
 public class OrderEventProducer {
 
     private static final String TOPIC = "order-event";
@@ -18,11 +21,23 @@ public class OrderEventProducer {
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final ObjectMapper objectMapper;
 
+    /**
+     * Creates an event producer for the configured Kafka template and JSON mapper.
+     *
+     * @param kafkaTemplate Kafka template used to send event messages
+     * @param objectMapper JSON serializer for event records
+     */
     public OrderEventProducer(KafkaTemplate<String, String> kafkaTemplate, ObjectMapper objectMapper) {
         this.kafkaTemplate = kafkaTemplate;
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * Publishes the current state of an order as an order-event message.
+     *
+     * @param order order whose state should be published
+     * @throws IllegalStateException if event serialization fails
+     */
     public void publishOrderEvent(Order order) {
 
         try {

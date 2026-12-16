@@ -10,8 +10,16 @@ import org.springframework.context.annotation.Configuration;
 
 
 @Configuration
+/**
+ * Configures Resilience4j retry predicates for downstream service clients.
+ */
 public class RetryingConfig {
     @Bean
+    /**
+     * Configures catalog retries only for application service-unavailable failures.
+     *
+     * @return catalog retry customizer
+     */
     public RetryConfigCustomizer catalogRetryCustomizer() {
         return RetryConfigCustomizer.of(
                 "catalogService",
@@ -20,6 +28,11 @@ public class RetryingConfig {
     }
 
     @Bean
+    /**
+     * Configures payment retries only for application service-unavailable failures.
+     *
+     * @return payment retry customizer
+     */
     public RetryConfigCustomizer paymentRetryCustomizer() {
         return RetryConfigCustomizer.of(
                 "paymentService",

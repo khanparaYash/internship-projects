@@ -66,8 +66,8 @@ flowchart TD
 
 | Configuration | Value |
 |---|---|
-| Kafka Version | 4.4.0 |
-| Bootstrap Server | localhost:9092 |
+| Kafka Version | 4.4.0 |   
+| Bootstrap Server | localhost:9092  |
 | Main Topic | order-event |
 | Retry Topic | order-event-retry |
 | Dead Letter Topic | order-event-dlt |
@@ -76,7 +76,7 @@ flowchart TD
 | Retry Attempts | 3 |
 | Retry Backoff | 5000 ms |
 | Message Key | orderId |
-| Message Format | JSON |
+| Message Format | JSON |                              |
 
 The retry and DLT topics are managed by Spring Kafka through `@RetryableTopic`.
 
@@ -85,7 +85,7 @@ The retry and DLT topics are managed by Spring Kafka through `@RetryableTopic`.
 Install the following before running the project:
 
 - Java 17 or later
-- Apache Kafka 4.4.0
+- Apache Kafka 4.4.0\
 - Maven
 - Git
 - Postman
@@ -379,7 +379,7 @@ The Notification Service uses `@DltHandler` to handle permanently failed events.
 The handler calls:
 
 ```java
-saveFailedNotification()
+saveFailedNotification();
 ```
 
 This allows failed notification information to be persisted for further investigation or recovery.

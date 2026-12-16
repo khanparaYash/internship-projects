@@ -9,6 +9,9 @@ import org.example.notificationservice.repository.NotificationRepository;
 import org.example.notificationservice.util.NotificationMessageBuilder;
 import org.springframework.stereotype.Service;
 
+/**
+ * Processes order events and persists the resulting notification status.
+ */
 @Slf4j
 @Service
 public class NotificationService {
@@ -17,6 +20,13 @@ public class NotificationService {
     private final NotificationMessageBuilder messageBuilder;
     private final NotificationDeliveryService deliveryService;
 
+    /**
+     * Creates a notification service.
+     *
+     * @param notificationRepository repository used to persist and check notifications
+     * @param messageBuilder builder used to create notification messages
+     * @param deliveryService service used to deliver notifications
+     */
     public NotificationService(NotificationRepository notificationRepository, NotificationMessageBuilder messageBuilder, NotificationDeliveryService deliveryService) {
 
         this.notificationRepository = notificationRepository;
@@ -24,6 +34,13 @@ public class NotificationService {
         this.deliveryService = deliveryService;
     }
 
+    /**
+     * Processes an order event by delivering a notification and recording it as sent.
+     * Duplicate events are ignored based on their event identifier.
+     *
+     * @param event order event to process
+     * @throws RuntimeException when notification delivery fails
+     */
     @Transactional
     public void processNotification(OrderCreatedEvent event) {
         // Prevent duplicate event processing
@@ -47,6 +64,12 @@ public class NotificationService {
         notificationRepository.save(notification);
     }
 
+    /**
+     * Persists a failed notification for an order event.
+     * Duplicate events are ignored based on their event identifier.
+     *
+     * @param event order event that could not be delivered
+     */
     public void saveFailedNotification(OrderCreatedEvent event){
         if (notificationRepository.existsByEventId(event.eventId())) {
             return;
